@@ -12,7 +12,7 @@ def increment_payment(non_returns: list, headers:str):
     for value in non_returns:
         post_intent_response = r.post(f"https://api.stripe.com/v1/payment_intents/{value}/increment_authorization",
             headers=headers,
-            data={"amount": 2500, "description": "Charger not returned - non-return fee applied"},
+            data={"amount": 5000, "description": "Charger not returned - non-return fee applied"},
             timeout=30
             )
         try:
@@ -27,7 +27,7 @@ def filter_payments(json_response: list):
     non_returns = []
 
     for value in json_response:
-        if time.time() - value.get("created") > 7200 and value.get("status") == "requires_capture" and value.get("amount_capturable") != 5000:
+        if time.time() - value.get("created") > 16200 and value.get("status") == "requires_capture" and value.get("amount_capturable") != 5000:
             non_returns.append(value.get("id"))
         else:
             print(f"No value to increment, {value.get('id')}")
