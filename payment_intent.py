@@ -12,7 +12,7 @@ def increment_payment(non_returns: list, headers:str):
     for value in non_returns:
         post_intent_response = r.post(f"https://api.stripe.com/v1/payment_intents/{value}/increment_authorization",
             headers=headers,
-            data={"amount": 5000, "description": "Charger not returned - non-return fee applied"},
+            data={"amount": 2500, "description": "Charger not returned - non-return fee applied"},
             timeout=30
             )
         try:
