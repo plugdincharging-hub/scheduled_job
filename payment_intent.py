@@ -27,7 +27,7 @@ def filter_payments(json_response: list):
     non_returns = []
 
     for value in json_response:
-        if time.time() - value.get("created") > 16200 and value.get("status") == "requires_capture" and value.get("amount_capturable") != 5000:
+        if time.time() - value.get("created") > 1800 and value.get("status") == "requires_capture" and value.get("amount_capturable") != 5000:
             non_returns.append(value.get("id"))
         else:
             print(f"No value to increment, {value.get('id')}")
